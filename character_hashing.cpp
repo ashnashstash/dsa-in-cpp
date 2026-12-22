@@ -1,4 +1,5 @@
 #include <iostream>
+#include <map>
 using namespace std;
 
 int main()
@@ -7,10 +8,16 @@ int main()
   cin >> s;
 
   // pre-compute
-  int hash[26] = {0};
+  // int hash[26] = {0};
+  // for (int i = 0; i < s.size(); i++)
+  //{
+  //  hash[s[i] - 'a']++;
+  //}
+
+  map<char, int> mpp;
   for (int i = 0; i < s.size(); i++)
   {
-    hash[s[i] - 'a']++;
+    mpp[s[i]]++;
   }
 
   int q;
@@ -20,6 +27,6 @@ int main()
     char ch;
     cin >> ch;
     // fetch
-    cout << hash[ch - 'a'] << endl;
+    cout << mpp[ch] << endl;
   }
 }
