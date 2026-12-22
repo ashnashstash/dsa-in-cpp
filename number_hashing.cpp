@@ -1,4 +1,5 @@
 #include <iostream>
+#include <map>
 using namespace std;
 
 int main()
@@ -12,10 +13,16 @@ int main()
   }
 
   // pre-compute
-  int hash[13] = {0};
+  // int hash[13] = {0};
+  // for (int i = 0; i < n; i++)
+  //{
+  //  hash[arr[i]]++;
+  //}
+
+  map<int, int> mpp;
   for (int i = 0; i < n; i++)
   {
-    hash[arr[i]]++;
+    mpp[arr[i]]++;
   }
 
   int q;
@@ -25,6 +32,6 @@ int main()
     int num;
     cin >> num;
     // fetch
-    cout << hash[num] << endl;
+    cout << mpp[num] << endl;
   }
 }
